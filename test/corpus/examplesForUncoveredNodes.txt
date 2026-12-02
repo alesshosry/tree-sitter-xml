@@ -1,0 +1,63 @@
+examplesForUncoveredNodes.txt
+This file is an addition: it is not part of the original tree-sitter-grammars/tree-sitter-xml corpus (v0.7.0).
+
+We analysed the grammar nodes not covered by this corpus with the Pharo/Moose platform, in our projects:
+  - FAST-XML (FAST metamodel of this grammar, generated from tree-sitter): https://github.com/Evref-BL/FAST-XML
+  - Pharo-Tree-Sitter (tree-sitter bindings and FAST importer for Pharo): https://github.com/Evref-BL/Pharo-Tree-Sitter
+Each node type of the grammar is an entity of the FAST-XML metamodel. We generated FAST-XML tests
+from the examples of this corpus and found some uncovered entities: node types that none of these
+tests produce. The examples below are suggestions to cover them:
+  - NotationDecl: "Notation declaration"
+  - PublicID: "Notation declaration"
+  - NotationType: "Notation declaration"
+  - PI: "Notation declaration"
+
+The trees were generated with the tree-sitter CLI (tree-sitter 0.26.5, tree-sitter test --update), not written by hand.
+Analysis date: 2026-12-02.
+
+================================================================================
+Notation declaration
+:language(xml)
+================================================================================
+
+<?xml version="1.0"?>
+<!DOCTYPE doc [
+  <!NOTATION gif PUBLIC "image/gif">
+  <!NOTATION png PUBLIC "image/png">
+  <!ATTLIST doc type NOTATION (gif|png) #IMPLIED>
+]>
+<?render mode="fast"?>
+<doc type="gif"/>
+
+--------------------------------------------------------------------------------
+
+(document
+  (prolog
+    (XMLDecl
+      (VersionNum))
+    (doctypedecl
+      (Name)
+      (NotationDecl
+        (Name)
+        (PublicID
+          (PubidLiteral)))
+      (NotationDecl
+        (Name)
+        (PublicID
+          (PubidLiteral)))
+      (AttlistDecl
+        (Name)
+        (AttDef
+          (Name)
+          (NotationType
+            (Name)
+            (Name))
+          (DefaultDecl))))
+    (PI
+      (PITarget)))
+  (element
+    (EmptyElemTag
+      (Name)
+      (Attribute
+        (Name)
+        (AttValue)))))
